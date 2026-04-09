@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإشعارات | نظام إدارة المساعدات</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <style>
+        body{
+            margin: 0;
+        }
+        .sidebar {
+            background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 0.75rem 1rem;
+            margin: 0.25rem 0;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .notification-item {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-right: 4px solid transparent;
+        }
+        
+        .notification-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+        }
+        
+        .notification-item.unread {
+            background: #f0f7ff;
+            border-right-color: #2a5298;
+        }
+        
+        .notification-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        
+        .notification-icon.success { background: #d1e7dd; color: #0f5132; }
+        .notification-icon.info { background: #cff4fc; color: #055160; }
+        .notification-icon.warning { background: #fff3cd; color: #856404; }
+        .notification-icon.danger { background: #f8d7da; color: #721c24; }
+        
+        .filter-btn {
+            border-radius: 2rem;
+            padding: 0.5rem 1.25rem;
+            margin: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar p-0">
+                <div class="position-sticky">
+                    <div class="p-3 text-center border-bottom border-light">
+                        <i class="fas fa-hand-holding-heart fa-3x text-white"></i>
+                        <h5 class="text-white mt-2">GADIS</h5>
+                        <small class="text-white-50">نظام إدارة المساعدات</small>
+                    </div>
+                    <ul class="nav flex-column p-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-dashboard.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="beneficiaries.html">
+                                <i class="fas fa-users me-2"></i>إدارة المستفيدين
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="aid-registration.html">
+                                <i class="fas fa-boxes me-2"></i>تسجيل المساعدات
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="fas fa-chart-line me-2"></i>التقارير
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="notifications.html">
+                                <i class="fas fa-bell me-2"></i>الإشعارات
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="fas fa-cog me-2"></i>الإعدادات
+                            </a>
+                        </li>
+                        <li class="nav-item mt-4">
+                            <a class="nav-link text-danger" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">
+                        <i class="fas fa-bell me-2 text-primary"></i>
+                        الإشعارات والتنبيهات
+                    </h1>
+                    <div>
+                        <button class="btn btn-outline-primary me-2" onclick="markAllAsRead()">
+                            <i class="fas fa-check-double me-2"></i>
+                            تعيين الكل كمقروء
+                        </button>
+                        <button class="btn btn-outline-danger" onclick="clearAllNotifications()">
+                            <i class="fas fa-trash-alt me-2"></i>
+                            حذف الكل
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div class="mb-4">
+                    <div class="btn-group flex-wrap">
+                        <button class="filter-btn btn btn-primary active" onclick="filterNotifications('all')">
+                            الكل
+                            <span id="allCount" class="badge bg-white text-primary ms-1">0</span>
+                        </button>
+                        <button class="filter-btn btn btn-outline-primary" onclick="filterNotifications('unread')">
+                            غير مقروء
+                            <span id="unreadCount" class="badge bg-danger ms-1">0</span>
+                        </button>
+                        <button class="filter-btn btn btn-outline-primary" onclick="filterNotifications('success')">
+                            <i class="fas fa-check-circle me-1"></i>
+                            مكتملة
+                        </button>
+                        <button class="filter-btn btn btn-outline-primary" onclick="filterNotifications('info')">
+                            <i class="fas fa-info-circle me-1"></i>
+                            معلومات
+                        </button>
+                        <button class="filter-btn btn btn-outline-primary" onclick="filterNotifications('warning')">
+                            <i class="fas fa-exclamation-triangle me-1"></i>
+                            تنبيهات
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Notifications List -->
+                <div id="notificationsList" class="notifications-container">
+                    <!-- سيتم ملء الإشعارات عبر JavaScript -->
+                </div>
+                
+                <!-- Empty State -->
+                <div id="emptyState" class="text-center py-5 d-none">
+                    <i class="fas fa-bell-slash fa-4x text-muted mb-3"></i>
+                    <h5 class="text-muted">لا توجد إشعارات</h5>
+                    <p class="text-muted">ستظهر الإشعارات هنا عند وجود تحديثات جديدة</p>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/notifications.js"></script>
+</body>
+</html>

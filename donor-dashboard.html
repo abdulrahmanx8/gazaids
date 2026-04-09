@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التبرع للمؤسسة GADIS</title>
+
+    <style>
+        .donor-dashboard {
+            margin: 0;
+            font-family: Arial;
+            background: #f2f5fb;
+        }
+
+        /* ===== Header ===== */
+        .header {
+            background: #1f3d74;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* ===== محتوى ===== */
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* صور */
+        .images {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .images img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 10px;
+        }
+
+        /* نموذج التبرع */
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #1f3d74;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #33589e;
+        }
+
+        /* QR */
+        .qr {
+            text-align: center;
+            display: none;
+        }
+
+        .qr img {
+            width: 200px;
+        }
+
+        .receipt {
+            display: none;
+            background: #e8f5e9;
+        }
+    </style>
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div class="donor-dashboard">
+        <div class="header">
+            مؤسسة GADIS لدعم الأسر المحتاجة
+        </div>
+
+        <div class="container">
+
+            <!-- تعريف المؤسسة -->
+            <div class="card">
+                <h2>عن المؤسسة</h2>
+                <p>
+                    نحن مؤسسة خيرية تقدم الدعم الغذائي للأسر المحتاجة.
+                    الصور التالية توضح عمليات تجهيز وتسليم المساعدات لضمان الشفافية والمصداقية.
+                </p>
+
+                <div class="images">
+                    <img src="nano-banana-pro-1775467314381.jpeg">
+                    <img src="nano-banana-pro-1775467258078.jpeg">
+                    <img src="nano-banana-pro-1775467206779.jpeg">
+                </div>
+            </div>
+
+            <!-- نموذج التبرع -->
+            <div class="card">
+                <h2>التبرع</h2>
+
+                <input type="number" id="amount" placeholder="أدخل مبلغ التبرع">
+
+                <select id="currency">
+                    <option value="JOD">دينار أردني</option>
+                    <option value="ILS">شيكل</option>
+                    <option value="USD">دولار</option>
+                </select>
+
+                <button onclick="donate()">متابعة التبرع</button>
+            </div>
+
+            <!-- QR -->
+            <div class="card qr" id="qrBox">
+                <h3>امسح الكود لإتمام الدفع</h3>
+
+                <img src="qrcode.png">
+
+                <button onclick="confirmPayment()">تم الدفع</button>
+            </div>
+
+            <!-- الإيصال -->
+            <div class="card receipt" id="receipt">
+                <h2>✅ تم التبرع بنجاح</h2>
+
+                <p id="receiptText"></p>
+
+                <h3>شكراً لدعمك الإنساني ❤️</h3>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        /* رصيد المؤسسة */
+        let institutionBalance =
+            parseFloat(localStorage.getItem("institutionBalance")) || 0;
+
+        updateBalance();
+
+        /* بدء التبرع */
+        function donate() {
+
+            const amount = parseFloat(document.getElementById("amount").value);
+
+            if (!amount || amount <= 0) {
+                alert("أدخل مبلغ صحيح");
+                return;
+            }
+
+            document.getElementById("qrBox").style.display = "block";
+        }
+
+        /* تأكيد الدفع */
+        function confirmPayment() {
+
+            const amount =
+                parseFloat(document.getElementById("amount").value);
+
+            const currency =
+                document.getElementById("currency").value;
+
+            const donation =
+                createDonation(amount, currency);
+
+            document.getElementById("receipt").style.display = "block";
+
+            document.getElementById("receiptText").innerHTML = `
+    رقم العملية: ${donation.id}<br>
+    المبلغ: ${donation.amount} ${donation.currency}<br>
+    التاريخ: ${donation.date}<br>
+    الحالة: مكتمل ✅
+    `;
+        }
+
+    </script>
+
+</body>
+
+</html>

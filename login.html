@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | نظام إدارة المساعدات - غزة</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            font-family: 'Tajawal', system-ui;
+        }
+        .login-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .login-header {
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+        
+        /* Stylized the new logo image */
+        .main-logo {
+            max-width: 300px; /* Reduced the size slightly for the header */
+            height: auto;
+            margin-bottom: 1.5rem; /* Replaces mb-3 */
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .login-body {
+            padding: 2rem;
+        }
+        .input-group-custom {
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        .input-group-custom:focus-within {
+            box-shadow: 0 0 0 3px rgba(42,82,152,0.2);
+        }
+        .btn-login {
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            border: none;
+            padding: 0.75rem;
+            font-weight: bold;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="login-card">
+                    <div class="login-header">
+                        <img src="gaids1.png" alt="GADIS Logo" class="main-logo">
+                        <h2 class="mb-0">نظام إدارة المساعدات</h2>
+
+                    </div>
+                    <div class="login-body">
+                        <form id="loginForm">
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-envelope me-2"></i>
+                                    البريد الإلكتروني / اسم المستخدم
+                                </label>
+                                <div class="input-group-custom">
+                                    <input type="text" 
+                                           id="username" 
+                                           class="form-control form-control-lg border-0 bg-light"
+                                           placeholder="admin@gadis.ps"
+                                           autocomplete="off"
+                                           style="border-radius: 0.75rem;">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-lock me-2"></i>
+                                    كلمة المرور
+                                </label>
+                                <div class="input-group-custom">
+                                    <input type="password" 
+                                           id="password" 
+                                           class="form-control form-control-lg border-0 bg-light"
+                                           placeholder="••••••••"
+                                           style="border-radius: 0.75rem;">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    تذكرني
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-login w-100 text-white">
+                                <i class="fas fa-sign-in-alt me-2"></i>
+                                تسجيل الدخول
+                            </button>
+                            
+                            <div id="errorMessage" class="alert alert-danger mt-3 d-none">
+                                <i class="fas fa-exclamation-circle me-2"></i>
+                                <span id="errorText"></span>
+                            </div>
+                        </form>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="text-center">
+                            <p class="text-muted small mb-0">
+                                <i class="fas fa-shield-alt me-1"></i>
+                                نظام آمن ومشفر
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GADIS - نظام إدارة مساعدات</title>
+
+<style>
+    
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+
+    /* الخلفية الجديدة */
+    background: url("gaids1.png") no-repeat center center/cover;
+}
+
+.container {
+    text-align: center;
+    padding: 45px;
+    border-radius: 15px;
+    width: 500px;
+    background: white;
+    opacity: 70%;
+}
+
+/* Stylized the new logo image */
+.main-logo {
+    max-width: 200px; /* Slightly larger on the main landing page */
+    height: auto;
+    margin-bottom: 1.5rem;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 100%;
+}
+
+.logo-title{
+    font-size:60px;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    font-size:12px;
+    color: black;
+    margin-bottom:15px;
+}
+
+h2 {
+    margin-bottom: 30px;
+    font-size:20px;
+}
+
+    .btn {
+        display: block;
+        text-decoration: none;
+        background: #093F2D;
+        color: white; /* Changed text color to white for better contrast */
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: bold;
+        transition: 0.3s;
+          opacity: 100%;
+    }
+
+    .btn:hover {
+        background: rgb(82, 163, 136);
+        transform: scale(1.05);
+        color: black; /* Flip text color on hover */
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="gaids1.png" alt="GADIS Logo" class="main-logo">
+
+
+    <a href="admin.html" class="btn">تسجيل دخول الآدمن</a>
+    <a href="donor.html" class="btn">تسجيل دخول المتبرع</a>
+    <a href="beneficiary.html" class="btn">تسجيل دخول المستفيد</a>
+
+</div>
+
+<script>
+console.log("Welcome to GADIS System");
+</script>
+
+</body>
+</html>

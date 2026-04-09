@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل المساعدات | نظام إدارة المساعدات</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <style>
+        .sidebar {
+            background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 0.75rem 1rem;
+            margin: 0.25rem 0;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .aid-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .aid-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1rem 3rem rgba(0,0,0,0.175);
+        }
+        
+        .aid-card.selected {
+            border-color: #2a5298;
+            background: #f0f7ff;
+        }
+        
+        .aid-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .search-result {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .result-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        
+        .result-item:hover {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar (نفس Dashboard) -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar p-0">
+                <div class="position-sticky">
+                    <div class="p-3 text-center border-bottom border-light">
+                        <i class="fas fa-hand-holding-heart fa-3x text-white"></i>
+                        <h5 class="text-white mt-2">GADIS</h5>
+                        <small class="text-white-50">نظام إدارة المساعدات</small>
+                    </div>
+                    <ul class="nav flex-column p-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-dashboard.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="beneficiaries.html">
+                                <i class="fas fa-users me-2"></i>إدارة المستفيدين
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="aid-registration.html">
+                                <i class="fas fa-boxes me-2"></i>تسجيل المساعدات
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="fas fa-chart-line me-2"></i>التقارير
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="notifications.html">
+                                <i class="fas fa-bell me-2"></i>الإشعارات
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="fas fa-cog me-2"></i>الإعدادات
+                            </a>
+                        </li>
+                        <li class="nav-item mt-4">
+                            <a class="nav-link text-danger" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">
+                        <i class="fas fa-boxes me-2 text-primary"></i>
+                        تسجيل المساعدات
+                    </h1>
+                </div>
+                
+                <div class="row g-4">
+                    <!-- Step 1: Search Beneficiary -->
+                    <div class="col-lg-5">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-search me-2 text-primary"></i>
+                                    الخطوة 1: اختيار المستفيد
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text bg-white">
+                                        <i class="fas fa-id-card text-primary"></i>
+                                    </span>
+                                    <input type="text" id="searchBeneficiary" class="form-control" placeholder="أدخل رقم الهوية أو الاسم">
+                                    <button class="btn btn-primary" onclick="searchBeneficiary()">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                                
+                                <div id="searchResults" class="search-result"></div>
+                                
+                                <div id="selectedBeneficiary" class="mt-3 p-3 bg-light rounded d-none">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="fas fa-user-circle fa-2x text-primary"></i>
+                                        </div>
+                                        <div class="flex-grow-1 me-3">
+                                            <h6 id="selectedName" class="mb-1"></h6>
+                                            <small id="selectedId" class="text-muted"></small>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="clearSelected()">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Select Aid Type -->
+                    <div class="col-lg-7">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-gift me-2 text-primary"></i>
+                                    الخطوة 2: اختيار نوع المساعدة
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3" id="aidTypesContainer">
+                                    <!-- سيتم إنشاء أنواع المساعدات عبر JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Registration Form -->
+                <div class="card shadow-sm mt-4" id="registrationForm" style="display: none;">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clipboard-list me-2 text-primary"></i>
+                            الخطوة 3: تفاصيل التسليم
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="aidForm">
+                            <input type="hidden" id="selectedBeneficiaryId">
+                            <input type="hidden" id="selectedAidType">
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">نوع المساعدة</label>
+                                    <input type="text" id="aidTypeDisplay" class="form-control bg-light" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">الكمية / القيمة</label>
+                                    <input type="number" id="aidQuantity" class="form-control" placeholder="الكمية أو القيمة" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">تاريخ التسليم</label>
+                                    <input type="date" id="aidDate" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">مكان التسليم</label>
+                                    <input type="text" id="aidLocation" class="form-control" placeholder="مركز التوزيع">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">ملاحظات إضافية</label>
+                                    <textarea id="aidNotes" class="form-control" rows="2" placeholder="أي ملاحظات حول التسليم..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="generateReceipt">
+                                        <label class="form-check-label">
+                                            إنشاء إيصال تسليم
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between">
+                        <button class="btn btn-secondary" onclick="resetForm()">
+                            <i class="fas fa-undo-alt me-2"></i>
+                            إلغاء
+                        </button>
+                        <button class="btn btn-primary" onclick="registerAid()">
+                            <i class="fas fa-save me-2"></i>
+                            تسجيل المساعدة
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Recent Aid Records -->
+                <div class="card shadow-sm mt-4">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-history me-2 text-primary"></i>
+                            آخر المساعدات المسجلة
+                        </h5>
+                        <button class="btn btn-sm btn-link" onclick="loadRecentAid()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>المستفيد</th>
+                                        <th>نوع المساعدة</th>
+                                        <th>الكمية</th>
+                                        <th>تاريخ التسليم</th>
+                                        <th>المسجل بواسطة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentAidTable">
+                                    <!-- سيتم ملء البيانات عبر JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/aid-registration.js"></script>
+</body>
+</html>

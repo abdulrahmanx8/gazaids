@@ -1,0 +1,36 @@
+GADIS-Frontend/
+│
+├── index.html                          # الصفحة الرئيسية
+│
+├── pages/
+│   ├── login.html                      # 1️⃣ صفحة تسجيل الدخول
+│   ├── dashboard.html                  # 2️⃣ الصفحة الرئيسية (Dashboard)
+│   ├── beneficiaries.html              # 3️⃣ صفحة إدارة المستفيدين
+│   ├── aid-registration.html           # 4️⃣ صفحة تسجيل المساعدات
+│   ├── reports.html                    # 5️⃣ صفحة التقارير
+│   ├── notifications.html              # 6️⃣ صفحة الإشعارات
+│   └── settings.html                   # 7️⃣ صفحة الإعدادات
+│
+├── css/
+│   ├── style.css                       # التنسيقات العامة
+│   └── rtl.css                         # دعم اللغة العربية
+│
+├── js/
+│   ├── auth.js                         # التحقق من تسجيل الدخول
+│   ├── dashboard.js                    # إحصائيات Dashboard
+│   ├── beneficiaries.js                # CRUD عمليات المستفيدين
+│   ├── aid-registration.js             # تسجيل المساعدات
+│   ├── reports.js                      # التقارير والرسوم البيانية
+│   ├── notifications.js                # إدارة الإشعارات
+│   ├── settings.js                     # الإعدادات
+│   └── data.js                         # محاكاة قاعدة البيانات
+│
+├── libs/
+│   ├── bootstrap.min.css
+│   ├── bootstrap.bundle.min.js
+│   ├── chart.js                        # للرسوم البيانية
+│   └── fontawesome.css
+│
+└── assets/
+    ├── images/
+    └── icons/

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقارير | نظام إدارة المساعدات</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    
+    <style>
+        .sidebar {
+            background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 0.75rem 1rem;
+            margin: 0.25rem 0;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .report-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar p-0">
+                <div class="position-sticky">
+                    <div class="p-3 text-center border-bottom border-light">
+                        <i class="fas fa-hand-holding-heart fa-3x text-white"></i>
+                        <h5 class="text-white mt-2">GADIS</h5>
+                        <small class="text-white-50">نظام إدارة المساعدات</small>
+                    </div>
+                    <ul class="nav flex-column p-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="admin-dashboard.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="beneficiaries.html">
+                                <i class="fas fa-users me-2"></i>إدارة المستفيدين
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="aid-registration.html">
+                                <i class="fas fa-boxes me-2"></i>تسجيل المساعدات
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="reports.html">
+                                <i class="fas fa-chart-line me-2"></i>التقارير
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="notifications.html">
+                                <i class="fas fa-bell me-2"></i>الإشعارات
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="fas fa-cog me-2"></i>الإعدادات
+                            </a>
+                        </li>
+                        <li class="nav-item mt-4">
+                            <a class="nav-link text-danger" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">
+                        <i class="fas fa-chart-line me-2 text-primary"></i>
+                        التقارير والإحصائيات
+                    </h1>
+                    <div>
+                        <button class="btn btn-success me-2" onclick="exportToExcel()">
+                            <i class="fas fa-file-excel me-2"></i>
+                            تصدير إلى Excel
+                        </button>
+                        <button class="btn btn-primary" onclick="printReport()">
+                            <i class="fas fa-print me-2"></i>
+                            طباعة
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Date Range Filter -->
+                <div class="report-card">
+                    <h5 class="mb-3">
+                        <i class="fas fa-calendar-alt me-2 text-primary"></i>
+                        تحديد الفترة
+                    </h5>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">من تاريخ</label>
+                            <input type="date" id="fromDate" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">إلى تاريخ</label>
+                            <input type="date" id="toDate" class="form-control">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <button class="btn btn-primary w-100" onclick="updateReports()">
+                                <i class="fas fa-chart-line me-2"></i>
+                                عرض التقرير
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Summary Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="report-card text-center">
+                            <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                            <h6 class="text-muted">إجمالي المستفيدين</h6>
+                            <span id="totalBeneficiariesReport" class="stat-number">0</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="report-card text-center">
+                            <i class="fas fa-boxes fa-2x text-success mb-2"></i>
+                            <h6 class="text-muted">إجمالي المساعدات</h6>
+                            <span id="totalAidReport" class="stat-number">0</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="report-card text-center">
+                            <i class="fas fa-hand-holding-usd fa-2x text-warning mb-2"></i>
+                            <h6 class="text-muted">القيمة الإجمالية</h6>
+                            <span id="totalValueReport" class="stat-number">0</span>
+                            <small>شيكل</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="report-card text-center">
+                            <i class="fas fa-chart-line fa-2x text-info mb-2"></i>
+                            <h6 class="text-muted">معدل يومي</h6>
+                            <span id="dailyAverage" class="stat-number">0</span>
+                            <small>مساعدة/يوم</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <div class="report-card">
+                            <h5 class="mb-3">
+                                <i class="fas fa-chart-bar me-2 text-primary"></i>
+                                المساعدات حسب المنطقة
+                            </h5>
+                            <canvas id="areaReportChart" height="250"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="report-card">
+                            <h5 class="mb-3">
+                                <i class="fas fa-chart-pie me-2 text-primary"></i>
+                                المساعدات حسب النوع
+                            </h5>
+                            <canvas id="typeReportChart" height="250"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Monthly Trend -->
+                <div class="report-card mb-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-chart-line me-2 text-primary"></i>
+                        الاتجاه الشهري لتوزيع المساعدات
+                    </h5>
+                    <canvas id="monthlyChart" height="300"></canvas>
+                </div>
+                
+                <!-- Detailed Report Table -->
+                <div class="report-card">
+                    <h5 class="mb-3">
+                        <i class="fas fa-table me-2 text-primary"></i>
+                        تقرير تفصيلي للمساعدات
+                    </h5>
+                    <div class="table-responsive">
+                        <table class="table table-striped" id="reportTable">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>المستفيد</th>
+                                    <th>نوع المساعدة</th>
+                                    <th>الكمية/القيمة</th>
+                                    <th>المنطقة</th>
+                                    <th>المسجل بواسطة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTableBody">
+                                <!-- سيتم ملء البيانات -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/reports.js"></script>
+</body>
+</html>
